@@ -1,0 +1,663 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - ChildCare Connect</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* NAVBAR STYLES */
+        .bg-primary-blue {
+            background-color: #1e88e5 !important;
+        }
+
+        .bg-yellow {
+            background-color: #ffd600 !important;
+            color: #000 !important;
+        }
+
+        .btn-yellow {
+            background-color: #ffd600;
+            color: #000;
+            font-weight: 600;
+            border: none;
+        }
+
+        .btn-yellow:hover {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .navbar-brand span.bg-yellow {
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: #ffd600 !important;
+        }
+
+        .dropdown-menu {
+            border: 2px solid #ffd600;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ffd600;
+            color: #000;
+        }
+
+        nav {
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.15);
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* FORM STYLES - EXACTLY AS YOU HAD THEM */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header styling to match your index page */
+        .donate-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .donate-header h1 {
+            color: #1e88e5;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .donate-header p {
+            color: #555;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .brand-highlight {
+            color: #ffd600;
+            background: #1e88e5;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin: 0 5px;
+        }
+
+        /* Main container styling */
+        .form-container-wrapper {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .form-sidebar {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(30, 136, 229, 0.1);
+            height: fit-content;
+        }
+
+        .form-main {
+            flex: 2;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form styling - DON'T CHANGE THE FORM STRUCTURE */
+        .container {
+            max-width: 100%;
+            margin: 0;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .container h2 {
+            color: #1e88e5;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffd600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .container h2::before {
+            content: "🎁";
+            font-size: 1.5rem;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        /* Form labels - keep existing structure */
+        label {
+            font-weight: 600;
+            margin-top: 25px;
+            display: block;
+            color: #444;
+            font-size: 1rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        /* Form inputs - keep existing structure */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e88e5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Error styling - keep existing structure */
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            padding-left: 10px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        /* Form error container */
+        .form-errors {
+            color: #e74c3c;
+            padding: 15px;
+            margin-bottom: 25px;
+            background: #fff5f5;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Submit button with brand colors */
+        button[type="submit"] {
+            margin-top: 35px;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ffd600 0%, #ffc107 100%);
+            border: none;
+            color: #000;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 214, 0, 0.3);
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        /* Sidebar content */
+        .impact-stats {
+            margin-bottom: 30px;
+        }
+
+        .impact-stats h3 {
+            color: #1e88e5;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ffd600;
+        }
+
+        .stat-icon {
+            background: #1e88e5;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .stat-text h4 {
+            color: #1e88e5;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-text p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .trust-badge {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .trust-badge i {
+            color: #1e88e5;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .trust-badge span {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .form-container-wrapper {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .donate-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .form-main {
+                padding: 25px;
+            }
+
+            .form-sidebar {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .donate-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .donate-header p {
+                font-size: 1rem;
+            }
+
+            .form-main, .form-sidebar {
+                padding: 20px;
+            }
+
+            button[type="submit"] {
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+
+        /* Animation for form sections */
+        #moneyFields, #itemFields {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Field group styling */
+        .field-group {
+            margin-bottom: 5px;
+        }
+
+        /* Help text */
+        .help-text {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+            padding-left: 10px;
+            font-style: italic;
+        }
+    </style>
+
+    <script>
+        function showOptionalFields() {
+            const type = document.getElementById("id_donation_type").value;
+
+            document.getElementById("moneyFields").style.display =
+                type === "money" ? "block" : "none";
+
+            document.getElementById("itemFields").style.display =
+                type === "items" ? "block" : "none";
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            showOptionalFields();
+
+            // Add event listener to donation type select
+            const donationTypeSelect = document.getElementById("id_donation_type");
+            if (donationTypeSelect) {
+                donationTypeSelect.addEventListener('change', showOptionalFields);
+            }
+
+            // Add focus effects to form fields
+            const formInputs = document.querySelectorAll('input, select, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('focused');
+                });
+            });
+        });
+    </script>
+</head>
+
+<body>
+ <nav class="navbar navbar-expand-lg navbar-light bg-primary-blue">
+  <div class="container">
+    <!-- Brand with yellow accent -->
+    <a class="navbar-brand text-white fw-bold" href="{% url 'index' %}">
+      <span class="bg-yellow rounded px-2 py-1 me-2">CC</span>
+      ChildCare Connect
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link text-white active" aria-current="page" href="{% url 'index' %}">
+            <i class="bi bi-house-door me-1"></i>Home
+          </a>
+        </li>
+
+        <!-- Donate -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'donate' %}">
+            <i class="bi bi-gift me-1"></i>Donate
+          </a>
+        </li>
+
+        <!-- Apply -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'help_request' %}">
+            <i class="bi bi-people me-1"></i>Apply for Help
+          </a>
+        </li>
+
+        <!-- Dashboard dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Dashboard</a></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Donations</a></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Applications</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Profile</a></li>
+          </ul>
+        </li>
+
+        <!-- About Us -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'donate' %}">
+            <i class="bi bi-info-circle me-1"></i>About Us
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right side buttons -->
+
+
+        <!-- Auth buttons -->
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+          <a href="register.html" class="btn btn-yellow">
+            <i class="bi bi-person-plus me-1"></i>Sign Up
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+    <div class="page-container">
+        <!-- Header matching your index page -->
+        <div class="donate-header">
+            <h1>Make a <span class="brand-highlight">Difference</span> Today</h1>
+            <p>Your generosity helps provide food, education, and hope to children in need across Kenya.</p>
+        </div>
+
+        <div class="form-container-wrapper">
+            <!-- Sidebar with impact stats -->
+            <div class="form-sidebar">
+                <div class="impact-stats">
+                    <h3><i class="bi bi-graph-up"></i> Your Impact</h3>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="stat-text">
+                            <h4>1,250+</h4>
+                            <p>Children helped this year</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="bi bi-cash-coin"></i>
+                        </div>
+                        <div class="stat-text">
+                            <h4>$250K+</h4>
+                            <p>Donations distributed</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="bi bi-house-heart"></i>
+                        </div>
+                        <div class="stat-text">
+                            <h4>50+</h4>
+                            <p>Children's homes supported</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Secure Donation</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="bi bi-award"></i>
+                        <span>Verified NGO</span>
+                    </div>
+                    <div class="trust-badge">
+                        <i class="bi bi-heart"></i>
+                        <span>100% to Children</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main form - EXACT SAME STRUCTURE -->
+            <div class="form-main">
+                <div class="container">
+                    <h2>Support Us</h2>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Display form errors if any -->
+                        {% if form.errors %}
+                            <div class="form-errors">
+                                <strong><i class="bi bi-exclamation-triangle"></i> Please correct the errors below.</strong>
+                            </div>
+                        {% endif %}
+
+                        <!-- Name -->
+                        <div class="field-group">
+                            <label>{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="error">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="field-group">
+                            <label>{{ form.phone.label }}</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="error">{{ form.phone.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Donation Type -->
+                        <div class="field-group">
+                            <label>{{ form.donation_type.label }}</label>
+                            {{ form.donation_type }}
+                            {% if form.donation_type.errors %}
+                                <div class="error">{{ form.donation_type.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- MONEY Fields -->
+                        <div id="moneyFields" class="hidden">
+                            <div class="field-group">
+                                <label>{{ form.money_amount.label }}</label>
+                                {{ form.money_amount }}
+                            </div>
+
+                            <div class="field-group">
+                                <label>{{ form.power_support.label }}</label>
+                                {{ form.power_support }}
+                            </div>
+                        </div>
+
+                        <!-- ITEM Fields -->
+                        <div id="itemFields" class="hidden">
+                            <div class="field-group">
+                                <label>{{ form.item_type.label }}</label>
+                                {{ form.item_type }}
+                            </div>
+
+                            <div class="field-group">
+                                <label>{{ form.item_description.label }}</label>
+                                {{ form.item_description }}
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="field-group">
+                            <label>{{ form.message.label }}</label>
+                            {{ form.message }}
+                        </div>
+
+                        <button type="submit">
+                            <i class="bi bi-heart-fill"></i> Submit Donation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

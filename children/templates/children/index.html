@@ -1,0 +1,787 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Charifit</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/favicon.png' %}">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary-blue">
+  <div class="container">
+    <!-- Brand with yellow accent -->
+    <a class="navbar-brand text-white fw-bold" href="{% url 'index' %}">
+      <span class="bg-yellow rounded px-2 py-1 me-2">CC</span>
+      ChildCare Connect
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Home -->
+        <li class="nav-item">
+          <a class="nav-link text-white active" aria-current="page" href="{% url 'index' %}">
+            <i class="bi bi-house-door me-1"></i>Home
+          </a>
+        </li>
+
+        <!-- Donate -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'donate' %}">
+            <i class="bi bi-gift me-1"></i>Donate
+          </a>
+        </li>
+
+        <!-- Apply -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'help_request' %}">
+            <i class="bi bi-people me-1"></i>Apply for Help
+          </a>
+        </li>
+
+        <!-- Dashboard dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Dashboard</a></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Donations</a></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Applications</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'donate' %}">My Profile</a></li>
+          </ul>
+        </li>
+
+        <!-- About Us -->
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'donate' %}">
+            <i class="bi bi-info-circle me-1"></i>About Us
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right side buttons -->
+      <div class="d-flex">
+        <!-- Search (optional) -->
+        <div class="input-group me-3 d-none d-md-flex">
+          <input class="form-control" type="search" placeholder="Search..." style="border-radius: 20px 0 0 20px;">
+          <button class="btn btn-yellow" type="submit" style="border-radius: 0 20px 20px 0;">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <!-- Auth buttons -->
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+          <a href="register.html" class="btn btn-yellow">
+            <i class="bi bi-person-plus me-1"></i>Sign Up
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Add this CSS for additional styling -->
+<style>
+  .bg-primary-blue {
+    background-color: #1e88e5 !important;
+  }
+
+  .bg-yellow {
+    background-color: #ffd600 !important;
+    color: #000 !important;
+  }
+
+  .btn-yellow {
+    background-color: #ffd600;
+    color: #000;
+    font-weight: 600;
+    border: none;
+  }
+
+  .btn-yellow:hover {
+    background-color: #ffc107;
+    color: #000;
+  }
+
+  .navbar-brand span.bg-yellow {
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .nav-link:hover {
+    color: #ffd600 !important;
+  }
+
+  .dropdown-menu {
+    border: 2px solid #ffd600;
+  }
+
+  .dropdown-item:hover {
+    background-color: #ffd600;
+    color: #000;
+  }
+</style>
+ <!-- Hero Section with Background Image -->
+<section class="hero-section position-relative overflow-hidden" style="height: 100vh; min-height: 700px;">
+  <!-- Background Image Container -->
+  <div class="hero-bg position-absolute top-0 start-0 w-100 h-100">
+    {% load static %}
+    <!-- Image with proper styling -->
+    <img src="{% static 'img/1.jpg' %}" alt="Happy Children"
+         class="w-100 h-100"
+         style="
+           object-fit: cover;
+           object-position: center center;
+           width: 100% !important;
+           height: 100% !important;
+           min-height: 100%;
+           min-width: 100%;
+         ">
+
+    <!-- Blue-Yellow Gradient Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+         style="background: linear-gradient(
+           90deg,
+           rgba(30, 136, 229, 0.8) 0%,
+           rgba(30, 136, 229, 0.6) 50%,
+           rgba(255, 214, 0, 0.4) 100%
+         );"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="container h-100 position-relative" style="z-index: 2;">
+    <div class="row h-100 align-items-center">
+      <div class="col-lg-8 col-xl-7">
+        <!-- Main Title -->
+        <h1 class="display-3 display-md-2 fw-bold text-white mb-4">
+          Every Child Deserves
+          <span class="text-warning">A Happy Childhood</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="lead text-white mb-4 fs-4">
+          Join thousands of donors and volunteers in providing food, supplies,
+          and hope to children's homes across the country.
+        </p>
+
+        <!-- Stats Row -->
+        <div class="row mb-5 g-4">
+          <div class="col-md-4">
+            <div class="d-flex align-items-center">
+              <div class="bg-white rounded-circle p-3 me-3 shadow">
+                <i class="bi bi-heart-fill text-primary-blue fs-3"></i>
+              </div>
+              <div>
+                <h3 class="text-white mb-0 display-6">1,250+</h3>
+                <p class="text-light mb-0">Children Helped</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-center">
+              <div class="bg-white rounded-circle p-3 me-3 shadow">
+                <i class="bi bi-cash-coin text-primary-blue fs-3"></i>
+              </div>
+              <div>
+                <h3 class="text-white mb-0 display-6">$250K+</h3>
+                <p class="text-light mb-0">Donations Raised</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-center">
+              <div class="bg-white rounded-circle p-3 me-3 shadow">
+                <i class="bi bi-buildings text-primary-blue fs-3"></i>
+              </div>
+              <div>
+                <h3 class="text-white mb-0 display-6">50+</h3>
+                <p class="text-light mb-0">Homes Supported</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="donate.html" class="btn btn-yellow btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">
+            <i class="bi bi-gift me-2"></i>Donate Now
+          </a>
+          <a href="apply.html" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-pill border-2">
+            <i class="bi bi-people me-2"></i>Apply for Help
+          </a>
+        </div>
+
+        <!-- Trust Badge -->
+        <div class="mt-5 pt-3">
+          <p class="text-light fs-5">
+            <i class="bi bi-shield-check text-warning me-2"></i>
+            Trusted by 50+ Children's Homes Nationwide
+          </p>
+        </div>
+      </div>
+
+      <!-- Floating urgent needs card -->
+      <div class="col-lg-4 col-xl-5 d-none d-lg-block">
+        <div class="card border-0 shadow-lg ms-auto" style="
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          border-radius: 20px;
+          max-width: 400px;
+        ">
+          <div class="card-body p-4">
+            <h5 class="text-primary-blue fw-bold mb-4">
+              <i class="bi bi-lightning-charge-fill text-warning me-2"></i>
+              Urgent Needs This Week
+            </h5>
+            <div class="mb-4">
+              <div class="progress mb-2" style="height: 10px;">
+                <div class="progress-bar bg-warning" style="width: 75%"></div>
+              </div>
+              <small class="text-muted">75% of monthly goal reached</small>
+            </div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3 d-flex align-items-center">
+                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                <span>School Supplies for 200 children</span>
+              </li>
+              <li class="mb-3 d-flex align-items-center">
+                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                <span>Winter Clothes (ages 5-12)</span>
+              </li>
+              <li class="mb-3 d-flex align-items-center">
+                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                <span>Monthly Food supplies</span>
+              </li>
+            </ul>
+            <a href="#" class="btn btn-primary-blue w-100 py-2 fw-bold">
+              View All Urgent Needs
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Down Indicator -->
+  <div class="position-absolute bottom-0 start-50 translate-middle-x mb-4" style="z-index: 2;">
+    <a href="#next-section" class="text-white text-decoration-none">
+      <div class="d-flex flex-column align-items-center">
+        <span class="mb-2 fs-6">Scroll to Learn More</span>
+        <i class="bi bi-chevron-down fs-3 animate-bounce"></i>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Reset any conflicting styles */
+  .hero-section * {
+    box-sizing: border-box;
+  }
+
+  /* Hero section container */
+  .hero-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Background image container */
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  /* Image styling - FIXED */
+  .hero-bg img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Ensure gradient overlay covers image */
+  .hero-bg > div:last-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Button Styles */
+  .btn-yellow {
+    background: linear-gradient(135deg, #ffd600 0%, #ffc107 100%);
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 214, 0, 0.3);
+  }
+
+  .btn-yellow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 214, 0, 0.4);
+    background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+  }
+
+  .btn-outline-light {
+    border: 2px solid white !important;
+    color: white;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-primary-blue {
+    background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary-blue:hover {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+    transform: translateY(-2px);
+  }
+
+  /* Text colors */
+  .text-primary-blue {
+    color: #1e88e5 !important;
+  }
+
+  /* Bounce animation */
+  .animate-bounce {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 992px) {
+    .hero-section {
+      height: auto;
+      min-height: 90vh;
+      padding: 80px 0;
+    }
+
+    .display-3 {
+      font-size: 2.5rem;
+    }
+
+    .lead.fs-4 {
+      font-size: 1.2rem !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      padding: 60px 0;
+      min-height: 80vh;
+    }
+
+    .display-3 {
+      font-size: 2rem;
+    }
+
+    .btn-lg {
+      padding: 0.8rem 1.5rem !important;
+      font-size: 1rem;
+    }
+
+    /* Hide scroll indicator on very small screens */
+    .hero-section > div:last-child {
+      display: none;
+    }
+  }
+
+  /* Extra small devices */
+  @media (max-width: 576px) {
+    .hero-section {
+      padding: 40px 0;
+    }
+
+    .hero-bg img {
+      object-position: 60% center; /* Adjust focus on mobile */
+    }
+  }
+</style>
+<!-- Footer -->
+<footer class="footer-section bg-primary-blue text-white pt-5 pb-4">
+  <div class="container">
+    <!-- Main Footer Content -->
+    <div class="row g-5 mb-5">
+      <!-- Brand & Description Column -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand mb-4">
+          <a class="navbar-brand text-white fw-bold fs-3 d-flex align-items-center mb-3" href="#">
+            <span class="bg-yellow rounded-circle d-flex align-items-center justify-content-center me-3"
+                  style="width: 50px; height: 50px;">
+              <span class="text-dark fw-bold">CC</span>
+            </span>
+            ChildCare Connect
+          </a>
+        </div>
+        <p class="mb-4" style="max-width: 350px;">
+          We bridge the gap between generous donors and children's homes in need.
+          Every donation brings hope, every application answered brings relief.
+        </p>
+
+        <!-- Social Media Icons -->
+        <div class="social-icons mb-4">
+          <h6 class="mb-3">Follow Us</h6>
+          <div class="d-flex gap-3">
+            <a href="#" class="social-icon d-flex align-items-center justify-content-center rounded-circle"
+               style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1);">
+              <i class="bi bi-facebook text-white"></i>
+            </a>
+            <a href="#" class="social-icon d-flex align-items-center justify-content-center rounded-circle"
+               style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1);">
+              <i class="bi bi-twitter text-white"></i>
+            </a>
+            <a href="#" class="social-icon d-flex align-items-center justify-content-center rounded-circle"
+               style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1);">
+              <i class="bi bi-instagram text-white"></i>
+            </a>
+            <a href="#" class="social-icon d-flex align-items-center justify-content-center rounded-circle"
+               style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1);">
+              <i class="bi bi-linkedin text-white"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold mb-4 text-yellow">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li class="mb-3">
+            <a href="index.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-house-door me-2"></i> Home
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="about.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-info-circle me-2"></i> About Us
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="donate.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-gift me-2"></i> Donate
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="apply.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-people me-2"></i> Apply for Help
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="contact.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-envelope me-2"></i> Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Resources Column -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold mb-4 text-yellow">Resources</h5>
+        <ul class="list-unstyled">
+          <li class="mb-3">
+            <a href="faq.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-question-circle me-2"></i> FAQ
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="blog.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-newspaper me-2"></i> Blog & Stories
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="impact.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-graph-up me-2"></i> Our Impact
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="partners.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-handshake me-2"></i> Partners
+            </a>
+          </li>
+          <li class="mb-3">
+            <a href="volunteer.html" class="text-white text-decoration-none d-flex align-items-center">
+              <i class="bi bi-heart me-2"></i> Volunteer
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact & Newsletter Column -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="fw-bold mb-4 text-yellow">Contact Info</h5>
+        <ul class="list-unstyled">
+          <li class="mb-3 d-flex align-items-start">
+            <i class="bi bi-geo-alt text-yellow me-3 mt-1"></i>
+            <span>123 Hope Street<br>Nairobi, Kenya</span>
+          </li>
+          <li class="mb-3 d-flex align-items-center">
+            <i class="bi bi-telephone text-yellow me-3"></i>
+            <span>+254 712 345 678</span>
+          </li>
+          <li class="mb-4 d-flex align-items-center">
+            <i class="bi bi-envelope text-yellow me-3"></i>
+            <span>help@childcareconnect.org</span>
+          </li>
+        </ul>
+
+        <!-- Newsletter Subscription -->
+        <div class="newsletter">
+          <h6 class="fw-bold mb-3">Stay Updated</h6>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" placeholder="Your email"
+                   style="border-radius: 25px 0 0 25px; border: none;">
+            <button class="btn btn-yellow" type="button"
+                    style="border-radius: 0 25px 25px 0;">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+          <small class="text-light">Subscribe to our newsletter for updates</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-top border-light border-opacity-25 pt-4">
+      <div class="row align-items-center">
+        <!-- Copyright -->
+        <div class="col-md-6 mb-3 mb-md-0">
+          <p class="mb-0">
+            &copy; 2024 ChildCare Connect. All rights reserved.
+          </p>
+        </div>
+
+        <!-- Policy Links -->
+        <div class="col-md-6">
+          <div class="d-flex flex-wrap justify-content-md-end gap-3">
+            <a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a>
+            <span class="text-light">|</span>
+            <a href="terms.html" class="text-white text-decoration-none">Terms of Service</a>
+            <span class="text-light">|</span>
+            <a href="cookies.html" class="text-white text-decoration-none">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-4">
+            <div class="text-center">
+              <i class="bi bi-shield-check text-yellow fs-4 d-block mb-1"></i>
+              <small class="text-light">Secure Donations</small>
+            </div>
+            <div class="text-center">
+              <i class="bi bi-award text-yellow fs-4 d-block mb-1"></i>
+              <small class="text-light">Verified Non-Profit</small>
+            </div>
+            <div class="text-center">
+              <i class="bi bi-currency-exchange text-yellow fs-4 d-block mb-1"></i>
+              <small class="text-light">Transparent Spending</small>
+            </div>
+            <div class="text-center">
+              <i class="bi bi-hearts text-yellow fs-4 d-block mb-1"></i>
+              <small class="text-light">100% For Children</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Footer CSS -->
+<style>
+  .footer-section {
+    background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background pattern overlay */
+  .footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  .footer-section > .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Brand circle */
+  .bg-yellow {
+    background-color: #ffd600 !important;
+  }
+
+  .text-yellow {
+    color: #ffd600 !important;
+  }
+
+  /* Social icons hover effect */
+  .social-icon {
+    transition: all 0.3s ease;
+    color: white;
+    text-decoration: none;
+  }
+
+  .social-icon:hover {
+    background: #ffd600 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 214, 0, 0.3);
+  }
+
+  .social-icon:hover i {
+    color: #000 !important;
+  }
+
+  /* Link hover effects */
+  .footer-section a:not(.social-icon):not(.btn) {
+    transition: all 0.3s ease;
+    opacity: 0.9;
+  }
+
+  .footer-section a:not(.social-icon):not(.btn):hover {
+    color: #ffd600 !important;
+    opacity: 1;
+    transform: translateX(5px);
+  }
+
+  /* Newsletter button */
+  .btn-yellow {
+    background-color: #ffd600;
+    color: #000;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-yellow:hover {
+    background-color: #ffc107;
+    color: #000;
+  }
+
+  /* Form styling */
+  .form-control {
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .form-control:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.3);
+  }
+
+  /* Trust badges */
+  .footer-section .text-center {
+    transition: transform 0.3s ease;
+  }
+
+  .footer-section .text-center:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .footer-section {
+      text-align: center;
+    }
+
+    .footer-brand .navbar-brand {
+      justify-content: center;
+    }
+
+    .social-icons .d-flex {
+      justify-content: center;
+    }
+
+    .footer-section a:not(.social-icon):not(.btn):hover {
+      transform: translateX(0);
+    }
+
+    .newsletter .input-group {
+      flex-direction: column;
+    }
+
+    .newsletter .form-control {
+      border-radius: 25px !important;
+      margin-bottom: 10px;
+    }
+
+    .newsletter .btn {
+      border-radius: 25px !important;
+      width: 100%;
+    }
+  }
+</style>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<!-- Add Bootstrap Icons CDN in your head tag -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
